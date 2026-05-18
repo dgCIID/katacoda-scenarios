@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plomero 24 horas. Urgencias, reparaciones y destapes. CABA y Gran Buenos Aires. Llamanos ahora." />
+  <title>PlomeroUrgente | Servicio 24hs | CABA y GBA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #0a4f8f;
+      --blue-dark:   #063566;
+      --blue-light:  #1a72c4;
+      --orange:      #f97316;
+      --orange-dark: #ea6000;
+      --green:       #22c55e;
+      --gray-50:     #f8fafc;
+      --gray-100:    #f1f5f9;
+      --gray-200:    #e2e8f0;
+      --gray-400:    #94a3b8;
+      --gray-600:    #475569;
+      --gray-800:    #1e293b;
+      --white:       #ffffff;
+      --shadow-sm:   0 1px 3px rgba(0,0,0,.12);
+      --shadow-md:   0 4px 16px rgba(0,0,0,.14);
+      --shadow-lg:   0 8px 32px rgba(0,0,0,.16);
+      --radius:      12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body  { font-family: 'Inter', sans-serif; color: var(--gray-800); background: var(--white); }
+
+    /* ── STICKY HEADER ─────────────────────────────────── */
+    .header {
+      position: sticky; top: 0; z-index: 1000;
+      background: var(--blue-dark);
+      box-shadow: var(--shadow-md);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon {
+      width: 44px; height: 44px; background: var(--orange);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .logo-icon svg { width: 26px; height: 26px; fill: var(--white); }
+    .logo-text { color: var(--white); line-height: 1.2; }
+    .logo-text strong { font-size: 1.1rem; font-weight: 800; display: block; }
+    .logo-text span   { font-size: .72rem; opacity: .8; letter-spacing: .04em; }
+
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+
+    .badge-24 {
+      background: var(--orange); color: var(--white);
+      font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+      padding: 4px 10px; border-radius: 20px; white-space: nowrap;
+    }
+    .btn-phone {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--blue-dark);
+      text-decoration: none; font-weight: 700; font-size: .9rem;
+      padding: 8px 18px; border-radius: 8px;
+      transition: background .2s, color .2s;
+      white-space: nowrap;
+    }
+    .btn-phone:hover { background: var(--gray-100); }
+    .btn-phone svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .btn-whatsapp {
+      display: flex; align-items: center; gap: 8px;
+      background: #25d366; color: var(--white);
+      text-decoration: none; font-weight: 700; font-size: .9rem;
+      padding: 8px 18px; border-radius: 8px;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .btn-whatsapp:hover { background: #1dba58; }
+    .btn-whatsapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 55%, var(--blue-light) 100%);
+      color: var(--white); padding: 72px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; position: relative;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25);
+      padding: 6px 16px; border-radius: 20px;
+      font-size: .8rem; font-weight: 600; letter-spacing: .05em;
+      margin-bottom: 20px;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; line-height: 1.15; margin-bottom: 18px; }
+    .hero h1 span { color: var(--orange); }
+    .hero p { font-size: 1.05rem; opacity: .88; line-height: 1.65; margin-bottom: 32px; max-width: 480px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .cta-primary {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--orange); color: var(--white);
+      text-decoration: none; font-weight: 700; font-size: 1rem;
+      padding: 14px 28px; border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(249,115,22,.4);
+      transition: background .2s, transform .15s;
+    }
+    .cta-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+    .cta-secondary {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,.15); color: var(--white);
+      text-decoration: none; font-weight: 600; font-size: 1rem;
+      padding: 14px 28px; border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.3);
+      transition: background .2s;
+    }
+    .cta-secondary:hover { background: rgba(255,255,255,.22); }
+
+    /* hero stats */
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    }
+    .stat-card {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius); padding: 20px;
+      text-align: center; backdrop-filter: blur(4px);
+    }
+    .stat-card strong { display: block; font-size: 2rem; font-weight: 900; }
+    .stat-card span { font-size: .82rem; opacity: .8; line-height: 1.4; }
+
+    /* ── FLOATING WHATSAPP ──────────────────────────────── */
+    .whatsapp-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 900;
+      background: #25d366; color: var(--white);
+      width: 60px; height: 60px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(37,211,102,.5);
+      text-decoration: none;
+      animation: float 3s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.12); }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .whatsapp-float svg { width: 32px; height: 32px; fill: var(--white); }
+
+    /* ── SECTION GENERIC ────────────────────────────────── */
+    section { padding: 72px 24px; }
+    .section-header { text-align: center; margin-bottom: 52px; }
+    .section-tag {
+      display: inline-block;
+      background: rgba(10,79,143,.1); color: var(--blue);
+      font-size: .78rem; font-weight: 700; letter-spacing: .08em;
+      padding: 5px 14px; border-radius: 20px; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-header h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 800; color: var(--gray-800); margin-bottom: 14px; }
+    .section-header p { font-size: 1rem; color: var(--gray-600); max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+    /* ── SERVICES ───────────────────────────────────────── */
+    .services { background: var(--gray-50); }
+    .services-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+    }
+    .service-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 28px 24px; border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .service-icon svg { width: 28px; height: 28px; fill: var(--white); }
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--gray-800); margin-bottom: 8px; }
+    .service-card p  { font-size: .9rem; color: var(--gray-600); line-height: 1.65; margin-bottom: 14px; }
+    .service-tag {
+      display: inline-block;
+      background: rgba(10,79,143,.08); color: var(--blue);
+      font-size: .72rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 12px;
+    }
+
+    /* ── EMERGENCY BANNER ───────────────────────────────── */
+    .emergency-banner {
+      background: linear-gradient(90deg, var(--orange-dark), var(--orange));
+      color: var(--white); padding: 28px 24px; text-align: center;
+    }
+    .emergency-banner-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px;
+    }
+    .emergency-banner p { font-size: 1.1rem; font-weight: 600; }
+    .emergency-banner p span { font-weight: 900; font-size: 1.25rem; }
+    .btn-emergency {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--orange-dark);
+      text-decoration: none; font-weight: 800; font-size: .95rem;
+      padding: 12px 24px; border-radius: 8px;
+      transition: transform .15s;
+    }
+    .btn-emergency:hover { transform: scale(1.04); }
+
+    /* ── WHY US ─────────────────────────────────────────── */
+    .why-us { background: var(--white); }
+    .why-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
+    }
+    .why-features { display: flex; flex-direction: column; gap: 22px; }
+    .feature-item { display: flex; gap: 16px; align-items: flex-start; }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-icon svg { width: 24px; height: 24px; }
+    .feature-icon.blue  { background: rgba(10,79,143,.1);  }
+    .feature-icon.blue  svg { fill: var(--blue); }
+    .feature-icon.orange{ background: rgba(249,115,22,.1); }
+    .feature-icon.orange svg{ fill: var(--orange); }
+    .feature-icon.green { background: rgba(34,197,94,.1);  }
+    .feature-icon.green svg  { fill: var(--green); }
+    .feature-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .feature-item p  { font-size: .9rem; color: var(--gray-600); line-height: 1.6; }
+
+    /* visual card stack */
+    .why-visual { position: relative; }
+    .visual-card {
+      background: var(--blue-dark); color: var(--white);
+      border-radius: 20px; padding: 36px 32px;
+      position: relative; z-index: 2;
+    }
+    .visual-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 20px;
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
+    }
+    .visual-card > * { position: relative; z-index: 1; }
+    .vc-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,.15); border-radius: 8px;
+      padding: 8px 14px; font-size: .8rem; font-weight: 600; margin-bottom: 24px;
+    }
+    .vc-badge .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; }
+    .visual-card h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+    .visual-card p  { opacity: .8; line-height: 1.6; margin-bottom: 28px; }
+    .vc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .vc-list li { display: flex; align-items: center; gap: 10px; font-size: .92rem; }
+    .vc-list li svg { width: 18px; height: 18px; fill: var(--green); flex-shrink: 0; }
+    .visual-card-accent {
+      position: absolute; bottom: -16px; right: -16px; z-index: 1;
+      background: var(--orange); color: var(--white);
+      border-radius: 14px; padding: 20px 24px; text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .visual-card-accent strong { display: block; font-size: 1.8rem; font-weight: 900; }
+    .visual-card-accent span { font-size: .78rem; }
+
+    /* ── COVERAGE ───────────────────────────────────────── */
+    .coverage { background: var(--gray-50); }
+    .coverage-inner { max-width: 1100px; margin: 0 auto; }
+    .coverage-zones {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;
+    }
+    .zone-card {
+      background: var(--white); border-radius: var(--radius); overflow: hidden;
+      border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);
+    }
+    .zone-header {
+      padding: 16px 20px; font-weight: 700; font-size: .95rem;
+      display: flex; align-items: center; gap: 10px; color: var(--white);
+    }
+    .zone-header.norte { background: var(--blue); }
+    .zone-header.sur   { background: var(--blue-dark); }
+    .zone-header.oeste { background: #0d6f9a; }
+    .zone-header.caba  { background: #0a3d6f; }
+    .zone-header svg { width: 18px; height: 18px; fill: var(--white); flex-shrink: 0; }
+    .zone-list { padding: 14px 20px; list-style: none; }
+    .zone-list li {
+      padding: 5px 0; font-size: .88rem; color: var(--gray-600);
+      border-bottom: 1px solid var(--gray-100);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .zone-list li:last-child { border-bottom: none; }
+    .zone-list li::before { content: '•'; color: var(--blue); font-weight: 700; }
+
+    /* ── TESTIMONIALS ───────────────────────────────────── */
+    .testimonials { background: var(--white); }
+    .testimonials-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+    }
+    .testimonial-card {
+      background: var(--gray-50); border-radius: var(--radius);
+      padding: 28px 24px; border: 1px solid var(--gray-200);
+      position: relative;
+    }
+    .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .testimonial-card p { font-size: .93rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--blue-light));
+      display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: .95rem;
+      flex-shrink: 0;
+    }
+    .author-info strong { display: block; font-size: .9rem; font-weight: 700; }
+    .author-info span   { font-size: .8rem; color: var(--gray-400); }
+    .quote-mark {
+      position: absolute; top: 20px; right: 24px;
+      font-size: 4rem; line-height: 1; color: var(--gray-200); font-family: Georgia, serif;
+    }
+
+    /* ── CONTACT ────────────────────────────────────────── */
+    .contact { background: linear-gradient(135deg, var(--blue-dark), var(--blue)); color: var(--white); }
+    .contact-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+    }
+    .contact-info h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 14px; }
+    .contact-info p  { opacity: .85; line-height: 1.7; margin-bottom: 32px; }
+    .contact-methods { display: flex; flex-direction: column; gap: 16px; }
+    .contact-method {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px; padding: 16px 20px; text-decoration: none; color: var(--white);
+      transition: background .2s;
+    }
+    .contact-method:hover { background: rgba(255,255,255,.18); }
+    .contact-method svg { width: 22px; height: 22px; fill: var(--white); flex-shrink: 0; }
+    .contact-method-text strong { display: block; font-size: .88rem; opacity: .7; font-weight: 500; }
+    .contact-method-text span   { font-size: 1rem; font-weight: 700; }
+
+    /* contact form */
+    .contact-form {
+      background: var(--white); border-radius: 16px; padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
+    }
+    .contact-form h3 { font-size: 1.25rem; font-weight: 700; color: var(--gray-800); margin-bottom: 22px; }
+    .form-group { margin-bottom: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group label { display: block; font-size: .83rem; font-weight: 600; color: var(--gray-600); margin-bottom: 6px; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid var(--gray-200); border-radius: 8px;
+      font-family: inherit; font-size: .92rem; color: var(--gray-800);
+      transition: border-color .2s, box-shadow .2s;
+      background: var(--white);
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none; border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(10,79,143,.12);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .btn-submit {
+      width: 100%; padding: 14px;
+      background: var(--orange); color: var(--white);
+      border: none; border-radius: 10px;
+      font-size: 1rem; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: background .2s, transform .15s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-submit:hover { background: var(--orange-dark); transform: translateY(-1px); }
+    .form-note { text-align: center; font-size: .78rem; color: var(--gray-400); margin-top: 12px; }
+
+    /* ── PAYMENT ────────────────────────────────────────── */
+    .payment {
+      background: var(--gray-50); padding: 36px 24px; text-align: center;
+      border-top: 1px solid var(--gray-200);
+    }
+    .payment p { font-size: .9rem; color: var(--gray-600); margin-bottom: 16px; font-weight: 600; }
+    .payment-methods { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .pay-badge {
+      background: var(--white); border: 1px solid var(--gray-200);
+      border-radius: 8px; padding: 8px 18px;
+      font-size: .82rem; font-weight: 600; color: var(--gray-600);
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--gray-800); color: rgba(255,255,255,.7);
+      padding: 40px 24px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 32px;
+    }
+    .footer-brand .logo-text strong { color: var(--white); }
+    .footer-brand .logo-text span   { color: rgba(255,255,255,.6); }
+    .footer-brand p { margin-top: 14px; font-size: .88rem; line-height: 1.7; }
+    footer h4 { color: var(--white); font-size: .9rem; font-weight: 700; margin-bottom: 14px; }
+    footer ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    footer ul li a { color: rgba(255,255,255,.7); text-decoration: none; font-size: .88rem; transition: color .2s; }
+    footer ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1); padding-top: 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom p { font-size: .82rem; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner       { grid-template-columns: 1fr; gap: 40px; }
+      .hero-stats       { grid-template-columns: repeat(4, 1fr); }
+      .why-grid         { grid-template-columns: 1fr; }
+      .visual-card-accent { position: static; margin-top: 16px; }
+      .contact-inner    { grid-template-columns: 1fr; }
+      .footer-inner     { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      section           { padding: 52px 18px; }
+      .hero             { padding: 52px 18px 60px; }
+      .hero-stats       { grid-template-columns: repeat(2, 1fr); }
+      .form-row         { grid-template-columns: 1fr; }
+      .footer-inner     { grid-template-columns: 1fr; }
+      .header-inner     { flex-wrap: wrap; }
+      .logo-text span   { display: none; }
+      .btn-phone span   { display: none; }
+      .footer-bottom    { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <!-- Wrench icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16.5 3C14.015 3 12 5.015 12 7.5c0 .644.14 1.253.388 1.802L3 19l2 2 9.698-9.388C15.247 11.86 15.856 12 16.5 12 18.985 12 21 9.985 21 7.5c0-.63-.12-1.233-.336-1.787l-2.614 2.614L16.5 6.5l-1.5-1.5 2.614-2.614C17.059 2.172 16.788 2.1 16.5 3z"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <strong>PlomeroUrgente</strong>
+        <span>SERVICIO PROFESIONAL</span>
+      </div>
+    </a>
+    <div class="header-actions">
+      <span class="badge-24">24 HS</span>
+      <a href="tel:+5491112345678" class="btn-phone">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+          <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+        </svg>
+        <span>11 1234-5678</span>
+      </a>
+      <a href="https://wa.me/5491112345678?text=Hola%2C%20necesito%20un%20plomero%20urgente" class="btn-whatsapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        DISPONIBLE AHORA · 24 HS · 365 DÍAS
+      </div>
+      <h1>Plomero <span>urgente</span> a domicilio en CABA y GBA</h1>
+      <p>Pérdidas de agua, destapes, reparaciones de cañerías, bombas de agua y más. Llegamos en menos de 60 minutos. Presupuesto sin cargo.</p>
+      <div class="hero-cta">
+        <a href="tel:+5491112345678" class="cta-primary">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+          Llamar ahora
+        </a>
+        <a href="https://wa.me/5491112345678?text=Hola%2C%20necesito%20un%20plomero%20urgente" class="cta-secondary" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Enviar WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <strong>+15</strong>
+        <span>Años de experiencia</span>
+      </div>
+      <div class="stat-card">
+        <strong>&lt;60'</strong>
+        <span>Tiempo de llegada</span>
+      </div>
+      <div class="stat-card">
+        <strong>+2000</strong>
+        <span>Clientes satisfechos</span>
+      </div>
+      <div class="stat-card">
+        <strong>24/7</strong>
+        <span>Servicio de urgencias</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section class="services" id="servicios">
+  <div class="section-header">
+    <div class="section-tag">Nuestros Servicios</div>
+    <h2>Todo lo que necesitás en plomería</h2>
+    <p>Trabajamos en viviendas, comercios e industrias. Presupuesto sin cargo y garantía por escrito en todos los trabajos.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </div>
+      <h3>Pérdidas y Roturas de Cañerías</h3>
+      <p>Detectamos y reparamos pérdidas de agua ocultas o visibles. Usamos equipos de detección sin romper paredes innecesariamente.</p>
+      <span class="service-tag">Urgencias 24hs</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 12l-4.5 4.5 1.41 1.41L9 14.83l4.09 4.08 1.41-1.41L9 12zM15 3H9L7.5 7.5h9L15 3zm0 18H9v-1.5h6V21z"/></svg>
+      </div>
+      <h3>Destapes de Cañerías</h3>
+      <p>Desobstrucción de desagüe, cocina, baño, inodoro y cámara séptica. Máquina eléctrica e hidrojet disponibles.</p>
+      <span class="service-tag">Mismo día</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21h2.21l1-2h12l1 2h2.21C20.1 16.17 18 10 17 8zm-4 2.5c0 .83-.67 1.5-1.5 1.5S10 11.33 10 10.5 10.67 9 11.5 9s1.5.67 1.5 1.5z"/></svg>
+      </div>
+      <h3>Bombas de Agua</h3>
+      <p>Instalación, reparación y mantenimiento de bombas centrífugas, de presión y equipos presurizadores. Todas las marcas.</p>
+      <span class="service-tag">Con garantía</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 3C10.9 3 10 3.9 10 5v6H8l4 4 4-4h-2V5c0-1.1-.9-2-2-2zm-7 14c0 2.21 3.13 4 7 4s7-1.79 7-4H5z"/></svg>
+      </div>
+      <h3>Calefones y Termotanques</h3>
+      <p>Instalación, reparación y cambio de calefones a gas, termotanques eléctricos y calefactores de paso. Gas Natural y GLP.</p>
+      <span class="service-tag">Matriculado Gas</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.35C18 2.53 15.47 0 12 0S6 2.53 6 4.65c0 .47.11.91.18 1.35H4C2.9 6 2 6.9 2 8v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-4c1.67 0 4 .98 4 2.65 0 1.67-2.33 2.65-4 2.65S8 6.32 8 4.65 10.33 2 12 2z"/></svg>
+      </div>
+      <h3>Griferías y Sanitarios</h3>
+      <p>Cambio de canillas, válvulas, flotadores, mecanismos de inodoro, bidets y duchas. Instalación de baños completos.</p>
+      <span class="service-tag">Garantía 6 meses</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.59-13L12 10.59 8.41 7 7 8.41 10.59 12 7 15.59 8.41 17 12 13.41 15.59 17 17 15.59 13.41 12 17 8.41z"/></svg>
+      </div>
+      <h3>Instalaciones Nuevas</h3>
+      <p>Construcción y remodelación de baños y cocinas. Tendido de cañerías, instalación de pozos, cisternas y tanques.</p>
+      <span class="service-tag">Obra completa</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ EMERGENCY BANNER ═══════════════ -->
+<div class="emergency-banner">
+  <div class="emergency-banner-inner">
+    <p>¿Tenés una <span>pérdida de agua ahora mismo</span>? No esperes, cada minuto cuenta.</p>
+    <a href="tel:+5491112345678" class="btn-emergency">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+        <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+      </svg>
+      Llamar de urgencia
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════ WHY US ═══════════════ -->
+<section class="why-us" id="nosotros">
+  <div class="why-grid">
+    <div class="why-content">
+      <div class="section-header" style="text-align:left; margin-bottom:36px;">
+        <div class="section-tag">¿Por qué elegirnos?</div>
+        <h2>Profesionales de confianza con más de 15 años en el rubro</h2>
+        <p>Somos un equipo de plomeros matriculados que trabajan con materiales de primera calidad y garantía por escrito en cada trabajo.</p>
+      </div>
+      <div class="why-features">
+        <div class="feature-item">
+          <div class="feature-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <div>
+            <h4>Plomeros matriculados</h4>
+            <p>Todo nuestro personal cuenta con habilitación municipal y cubre trabajos de gas, agua y cloacas con documentación en regla.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon orange">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+          </div>
+          <div>
+            <h4>Llegamos en menos de 60 minutos</h4>
+            <p>En urgencias despachamos el operario más cercano de inmediato. Sabemos que el tiempo es crítico cuando hay agua.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon green">
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          </div>
+          <div>
+            <h4>Presupuesto sin cargo y garantía escrita</h4>
+            <p>Revisamos el problema, te decimos cuánto cuesta y solo arrancamos con tu OK. Además, todos los trabajos tienen garantía de 6 meses.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon blue">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <h4>Todos los medios de pago</h4>
+            <p>Efectivo, transferencia, débito y crédito. Sin recargos por forma de pago. Factura A y B disponibles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="visual-card">
+        <div class="vc-badge">
+          <span class="dot"></span> Servicio activo ahora
+        </div>
+        <h3>Atención inmediata</h3>
+        <p>Un plomero matriculado llega a tu domicilio con todos los materiales necesarios para resolver el problema en la primera visita.</p>
+        <ul class="vc-list">
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            Diagnóstico en el lugar
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            Materiales de primera marca
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            Garantía de 6 meses por escrito
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            Servicio habilitado y asegurado
+          </li>
+        </ul>
+      </div>
+      <div class="visual-card-accent">
+        <strong>+2000</strong>
+        <span>Clientes satisfechos</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ COVERAGE ═══════════════ -->
+<section class="coverage" id="cobertura">
+  <div class="coverage-inner">
+    <div class="section-header">
+      <div class="section-tag">Zonas de Cobertura</div>
+      <h2>Llegamos a toda CABA y Gran Buenos Aires</h2>
+      <p>Contamos con operarios en distintos puntos estratégicos para garantizarte el menor tiempo de respuesta posible.</p>
+    </div>
+    <div class="coverage-zones">
+      <div class="zone-card">
+        <div class="zone-header caba">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          CABA
+        </div>
+        <ul class="zone-list">
+          <li>Palermo</li><li>Belgrano</li><li>Villa Urquiza</li>
+          <li>Caballito</li><li>Flores</li><li>Boedo</li>
+          <li>San Telmo</li><li>La Boca</li><li>Puerto Madero</li>
+          <li>Recoleta</li>
+        </ul>
+      </div>
+      <div class="zone-card">
+        <div class="zone-header norte">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Zona Norte
+        </div>
+        <ul class="zone-list">
+          <li>Vicente López</li><li>San Isidro</li><li>San Fernando</li>
+          <li>Tigre</li><li>Pilar</li><li>Olivos</li>
+          <li>Martínez</li><li>Acassuso</li><li>Beccar</li>
+          <li>La Lucila</li>
+        </ul>
+      </div>
+      <div class="zone-card">
+        <div class="zone-header oeste">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Zona Oeste
+        </div>
+        <ul class="zone-list">
+          <li>Morón</li><li>Ituzaingó</li><li>Haedo</li>
+          <li>Castelar</li><li>Ramos Mejía</li><li>Liniers</li>
+          <li>Villa del Parque</li><li>Mataderos</li><li>Merlo</li>
+          <li>Moreno</li>
+        </ul>
+      </div>
+      <div class="zone-card">
+        <div class="zone-header sur">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Zona Sur
+        </div>
+        <ul class="zone-list">
+          <li>Lanús</li><li>Lomas de Zamora</li><li>Quilmes</li>
+          <li>Avellaneda</li><li>Banfield</li><li>Temperley</li>
+          <li>Adrogué</li><li>Florencio Varela</li><li>Berazategui</li>
+          <li>Bernal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section class="testimonials" id="testimonios">
+  <div class="section-header">
+    <div class="section-tag">Opiniones</div>
+    <h2>Lo que dicen nuestros clientes</h2>
+    <p>Más de 2000 familias y empresas ya confiaron en nosotros. Estas son algunas de sus experiencias.</p>
+  </div>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Me llamaron en 15 minutos y llegaron en menos de una hora. Tenía una pérdida importante bajo la mesada y lo resolvieron rápido y limpio. Muy profesionales.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MG</div>
+        <div class="author-info">
+          <strong>Marcela G.</strong>
+          <span>Palermo, CABA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Servicio impecable. Vinieron un domingo de noche por un caño roto. El presupuesto fue justo, sin sorpresas. Los voy a recomendar a todos mis vecinos.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">RV</div>
+        <div class="author-info">
+          <strong>Roberto V.</strong>
+          <span>San Isidro, Zona Norte</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Increíble la rapidez. En mi local teníamos el baño tapado en pleno horario de trabajo. En 40 minutos lo destaparon y siguieron trabajando sin cortar el servicio.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">LA</div>
+        <div class="author-info">
+          <strong>Laura A.</strong>
+          <span>Caballito, CABA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Muy confiables. Instalaron el termotanque nuevo, dejaron todo limpio y me explicaron cómo funciona. Además me dieron la garantía por escrito. Diez puntos.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JM</div>
+        <div class="author-info">
+          <strong>Jorge M.</strong>
+          <span>Lanús, Zona Sur</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Segunda vez que los llamo y siempre igual de buena onda y eficientes. La bomba de agua me dejó de dar presión un sábado a la mañana y en dos horas estaba funcionando.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">CP</div>
+        <div class="author-info">
+          <strong>Claudia P.</strong>
+          <span>Morón, Zona Oeste</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Llamé a las 2 de la mañana por una pérdida que se estaba metiendo en el departamento de abajo. Vinieron enseguida, muy profesionales y con precio razonable incluso de madrugada.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AH</div>
+        <div class="author-info">
+          <strong>Alejandro H.</strong>
+          <span>Recoleta, CABA</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section class="contact" id="contacto">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Contactanos ahora</h2>
+      <p>Estamos disponibles las 24 horas, los 365 días del año. Para urgencias llamá o escribí por WhatsApp. Para trabajos programados también podés completar el formulario.</p>
+      <div class="contact-methods">
+        <a href="tel:+5491112345678" class="contact-method">
+          <svg viewBox="0 0 24 24">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+          <div class="contact-method-text">
+            <strong>Llamadas</strong>
+            <span>11 1234-5678</span>
+          </div>
+        </a>
+        <a href="https://wa.me/5491112345678" class="contact-method" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <div class="contact-method-text">
+            <strong>WhatsApp</strong>
+            <span>+54 9 11 1234-5678</span>
+          </div>
+        </a>
+        <a href="mailto:contacto@plomerourgente.com.ar" class="contact-method">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          <div class="contact-method-text">
+            <strong>Email</strong>
+            <span>contacto@plomerourgente.com.ar</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Solicitá un presupuesto</h3>
+      <form id="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono *</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="11 1234-5678" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="servicio">Tipo de servicio *</label>
+          <select id="servicio" name="servicio" required>
+            <option value="" disabled selected>Seleccioná el servicio</option>
+            <option>Pérdida de agua urgente</option>
+            <option>Destape de cañerías</option>
+            <option>Bomba de agua</option>
+            <option>Calefón / Termotanque</option>
+            <option>Grifería y sanitarios</option>
+            <option>Instalación nueva</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="zona">Zona *</label>
+          <input type="text" id="zona" name="zona" placeholder="Ej: Palermo, San Isidro..." required />
+        </div>
+        <div class="form-group">
+          <label for="mensaje">Descripción del problema</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Contanos brevemente qué problema tenés..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+          Enviar consulta
+        </button>
+        <p class="form-note">Te respondemos en menos de 30 minutos. Sin cargo ni compromiso.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PAYMENT ═══════════════ -->
+<div class="payment">
+  <p>Aceptamos todos los medios de pago</p>
+  <div class="payment-methods">
+    <span class="pay-badge">💵 Efectivo</span>
+    <span class="pay-badge">🏦 Transferencia</span>
+    <span class="pay-badge">💳 Débito</span>
+    <span class="pay-badge">💳 Crédito</span>
+    <span class="pay-badge">📱 Mercado Pago</span>
+    <span class="pay-badge">🧾 Factura A/B</span>
+  </div>
+</div>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo" style="margin-bottom: 12px;">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="white" width="26" height="26">
+            <path d="M16.5 3C14.015 3 12 5.015 12 7.5c0 .644.14 1.253.388 1.802L3 19l2 2 9.698-9.388C15.247 11.86 15.856 12 16.5 12 18.985 12 21 9.985 21 7.5c0-.63-.12-1.233-.336-1.787l-2.614 2.614L16.5 6.5l-1.5-1.5 2.614-2.614C17.059 2.172 16.788 2.1 16.5 3z"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <strong>PlomeroUrgente</strong>
+          <span>SERVICIO PROFESIONAL</span>
+        </div>
+      </div>
+      <p>Plomeros matriculados con más de 15 años de experiencia en CABA y Gran Buenos Aires. Urgencias las 24 horas.</p>
+    </div>
+    <div>
+      <h4>Servicios</h4>
+      <ul>
+        <li><a href="#servicios">Pérdidas y roturas</a></li>
+        <li><a href="#servicios">Destapes</a></li>
+        <li><a href="#servicios">Bombas de agua</a></li>
+        <li><a href="#servicios">Calefones y termotanques</a></li>
+        <li><a href="#servicios">Griferías y sanitarios</a></li>
+        <li><a href="#servicios">Instalaciones nuevas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <li><a href="#cobertura">Zonas de cobertura</a></li>
+        <li><a href="#testimonios">Testimonios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="tel:+5491112345678">Urgencias 24hs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PlomeroUrgente. Todos los derechos reservados.</p>
+    <p>Servicio disponible 24hs · CABA y Gran Buenos Aires</p>
+  </div>
+</footer>
+
+<!-- ═══════════════ FLOATING WA ═══════════════ -->
+<a href="https://wa.me/5491112345678?text=Hola%2C%20necesito%20un%20plomero" class="whatsapp-float" target="_blank" rel="noopener" title="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✓ ¡Consulta enviada!';
+    btn.style.background = '#22c55e';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg> Enviar consulta';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3500);
+  }
+
+  /* Smooth scroll for nav links */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  /* Intersection observer - fade in cards */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .testimonial-card, .zone-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
